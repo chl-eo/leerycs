@@ -1,0 +1,27 @@
+.recorder {margin-top:22px}
+.recorder label {display:block;font-size:14px;font-weight:600}
+.recorder select {display:block;margin-top:8px;min-height:48px;border:1px solid var(--line);border-radius:12px;width:100%;padding:8px 12px;font:inherit;color:var(--ink);background:var(--canvas)}
+.recorder .level {margin-top:18px}
+.level meter {width:100%;display:block;height:18px;accent-color:var(--action)}
+.live-timer,.take-actions {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.live-timer {font-variant-numeric:tabular-nums}
+.live-timer strong {color:var(--action);display:flex;align-items:center;gap:8px}
+.live-timer strong::before {content:"";height:10px;width:10px;border-radius:50%;background:var(--error)}
+.take-actions {margin-top:16px}
+.take-actions .neutral,.recorder .import-actions button {padding-inline:12px;min-height:46px}
+.take-actions .neutral svg {width:18px}
+.recorder .import-actions {gap:8px}
+.recorder .import-actions svg {display:none}
+.import-panel .discard {color:var(--error)}
+@media(max-width:450px) {
+  .recorder .import-actions button {padding-inline:10px;font-size:13px}
+  .take-actions .neutral {padding-inline:10px}
+}
+.import-dialog .audio-card audio:not([controls]) {display:none}
+.audio-card .timeline {margin-top:14px}
+.audio-card .timeline input {height:44px}
+.audio-card .take-actions {margin-top:4px}
+.recorder .import-actions:has(.neutral+.solid) {display:grid;grid-template-columns:1fr 1fr}
+.recorder .import-actions .neutral+.solid {margin:0}
+.recorder .import-actions:has(.neutral+.solid) button {height:100%;padding:6px 10px;line-height:1.25}
+

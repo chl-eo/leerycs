@@ -1,0 +1,59 @@
+{
+  "name": "leerycs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "leerycs": "npm run build && node server/start.ts",
+    "leerycs:phone": "npm run build && node server/start.ts --phone",
+    "phone:setup": "node trial/prepare.ts",
+    "accounts:setup": "node server/owner.ts setup",
+    "accounts:reset": "node server/owner.ts reset",
+    "library:backup": "node server/archive.ts backup",
+    "library:restore": "node server/archive.ts restore",
+    "start": "npm run leerycs",
+    "phone": "npm run leerycs:phone --",
+    "serve": "node server/start.ts",
+    "trial": "npm run build && node server/start.ts --trial",
+    "trial:phone": "npm run build && node server/start.ts --trial --phone",
+    "trial:reset": "node server/owner.ts reset --trial",
+    "samples": "node trial/import-samples.ts",
+    "device:build": "node trial/build.ts",
+    "device:trial": "npm run device:build && node trial/start.ts",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build && node server/offline.ts",
+    "test": "vitest run",
+    "test:browser": "npm run build && npm run device:build && playwright test"
+  },
+  "dependencies": {
+    "@ffmpeg/core": "0.12.10",
+    "better-auth": "1.7.30",
+    "lucide-react": "0.511.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@peculiar/x509": "^3.1.0",
+    "@playwright/test": "1.66.0",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@types/node": "26.6.12",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "jsdom": "31.3.0",
+    "pngjs": "^7.0.0",
+    "reflect-metadata": "^0.2.2",
+    "typescript": "5.9.3",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

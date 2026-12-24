@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Open leerycs</title>
+  <style>
+    :root{color-scheme:light dark;font:16px/1.6 system-ui;background:light-dark(#f4f6f0,#0e201b);color:light-dark(#142e24,#f4f8ef)}
+    body{margin:0;display:grid;min-height:100svh;place-items:center}
+    main{width:min(440px,80vw);padding:32px 0}
+    b{color:light-dark(#155c41,#a8ebc1);font-size:20px}
+    h1{font:normal 36px/1.2 Georgia,serif}
+    button{font:600 15px system-ui;padding:14px 24px;border:0;border-radius:28px;color:light-dark(white,#102d20);background:light-dark(#155c41,#a8ebc1);cursor:pointer}
+    code{display:block;border:1px solid #73867a;border-radius:12px;padding:14px;font-size:15px}
+  </style>
+</head>
+<body>
+  <main>
+    <b>leerycs</b>
+    <h1 aria-live="polite">Opening your library…</h1>
+    <section hidden>
+      <p>Open PowerShell in the <strong>leerycs</strong> project folder and start the local service.</p>
+      <code>npm.cmd run leerycs</code>
+      <p>Leave that terminal open. Once it says “leerycs is ready”, try again.</p>
+      <button type="button">Try again</button>
+    </section>
+  </main>
+  <script>
+    const heading = document.querySelector('h1')
+    const recovery = document.querySelector('section')
+    async function launch() {
+      recovery.hidden = true
+      heading.textContent = 'Opening your library…'
+      const origin = 'http://127.0.0.1:4731'
+      try {
+        const response = await fetch(origin + '/api/health', {
+          credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(3000)
+        })
+        if (response.ok && (await response.json()).service === 'leerycs') {
+          location.replace(origin + '/')
+          return
+        }
+      } catch { /* The service is unavailable. */ }
+      heading.textContent = 'Start your local service'
+      recovery.hidden = false
+    }
+    document.querySelector('button').onclick = launch
+    launch()
+  </script>
+</body>
+</html>

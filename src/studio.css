@@ -1,0 +1,11 @@
+.studio-row {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.studio-row>button {min-height:44px;flex:none}
+.studio-row>small {color:var(--muted);text-align:right}
+.studio-consent {display:flex;gap:12px;align-items:center;margin-top:18px;color:var(--muted);font-size:14px}
+.studio-consent input {flex:none;accent-color:var(--action);width:20px;height:20px}
+.studio-preview {margin-top:16px}
+.studio-preview a {color:var(--action)}
+.studio-pending button {overflow-wrap:anywhere}
+.studio-pending small {display:block;color:var(--muted);font-weight:400}
+.studio-pending h3 {margin-bottom:4px}
+.studio-actions button {flex:1}

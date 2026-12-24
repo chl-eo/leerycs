@@ -1,0 +1,36 @@
+.queue {padding-bottom:24px}
+.queue-now,.queue-tools,.queue-actions,.queue li,.queue-label,.queue-choice,.queue-heading {
+  display:flex;align-items:center;gap:12px
+}
+.queue-now,.queue-tools {flex-wrap:wrap}
+.queue-now,.queue-heading,.queue-choice {justify-content:space-between}
+.queue-now {background:var(--paper);padding:18px 22px;border:1px solid var(--line);border-radius:20px;margin-bottom:20px}
+.queue-tools .neutral,.queue-tools .solid,.queue-now button {min-height:44px;padding-inline:16px}
+.queue-tools .solid,.queue-now button {margin-left:auto}
+.queue-tools svg,.queue-actions svg {width:18px}
+.queue-status {font-size:14px;color:var(--muted);margin:16px 0;overflow-wrap:anywhere}
+.queue ol {padding:0;margin:0;list-style:none;border:1px solid var(--line);background:var(--paper);border-radius:20px}
+.queue li {padding:14px 18px 14px 8px;scroll-margin-block:20px 160px}
+.queue li+li,.queue-choice+.queue-choice {border-top:1px solid var(--line)}
+.queue-heading {margin-bottom:14px}
+.queue-choice {width:100%;padding:14px 0}
+.queue-label {min-width:0;text-align:left;flex:1;overflow-wrap:anywhere}
+.queue-label img {width:48px;height:48px;flex:none}
+.queue-label strong,.queue-label small {display:block}
+.queue-label strong {font-weight:650;font-size:16px}
+.queue-label small {color:var(--muted);font-size:14px;font-weight:400}
+.queue-actions {gap:2px}
+.queue-actions button {scroll-margin-bottom:160px}
+.queue-actions button[aria-disabled=true] {opacity:.4;cursor:default}
+.grip {display:grid;place-items:center;cursor:grab;color:var(--muted);touch-action:none;user-select:none;width:44px;height:48px;flex:none}
+.dragging {opacity:.5}
+.drop-target {background:var(--mint);border-radius:16px}
+@media(max-width:580px) {
+  .queue li {flex-wrap:wrap;gap:4px;padding:12px 10px 8px 0}
+  .queue li .queue-label {flex-basis:calc(100% - 50px)}
+  .queue-actions {margin-left:auto}
+  .queue-now {padding:14px}
+  .queue-now .queue-label {flex-basis:100%}
+  .queue-tools {gap:8px}
+  .queue-tools .neutral {padding-inline:12px}
+}

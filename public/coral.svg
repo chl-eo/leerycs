@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 80 80">
+<defs><radialGradient id="rings" gradientUnits="userSpaceOnUse" cx="23.2" cy="63.2" r="8" spreadMethod="repeat" gradientTransform="translate(23.2 63.2) scale(.9 1) translate(-23.2 -63.2)">
+<stop stop-color="#903e28"/><stop offset=".375" stop-color="#903e28"/><stop offset=".5" stop-color="#f8bb81"/><stop offset=".75" stop-color="#f8bb81"/><stop offset=".75" stop-color="#e97c53"/></radialGradient></defs>
+<path fill="url(#rings)" d="M0 0H80V80H0Z"/></svg>

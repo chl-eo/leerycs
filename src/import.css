@@ -1,0 +1,54 @@
+.import-dialog {width:min(520px,94%);max-height:94svh;overscroll-behavior:contain}
+.import-panel {padding:18px 32px 32px}
+.import-top,.import-top span,.import-actions,.audio-info,.import-notice,.private-tag,.original span {
+  display:flex;align-items:center;gap:8px
+}
+.import-top {justify-content:space-between;margin:0 -10px 18px}
+.import-top span,.private-tag {font-size:13px;color:var(--muted);font-weight:550}
+.import-top span svg,.private-tag svg,.original span svg {width:16px;height:16px}
+.import-panel p {margin-top:10px}
+.import-panel .limits,.import-panel .preview-hint,.transfer-copy {font-size:14px}
+.pick-file,.neutral {color:var(--ink);border:1px solid var(--line);border-radius:24px;min-height:48px;padding:0 17px}
+.pick-file {margin-top:24px}
+.pick-file:hover,.neutral:hover,.recording:hover,.recording[aria-expanded=true] {background:var(--canvas)}
+.audio-card {border-radius:18px;margin-top:24px;background:var(--canvas);padding:18px}
+.audio-card progress {accent-color:var(--action);width:100%;margin:16px 0 6px}
+.audio-card audio {margin-top:14px}
+.import-dialog audio {display:block;width:100%;height:48px}
+.import-actions {justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+.import-actions .solid {padding-inline:18px;margin-left:auto}
+.import-actions button svg {width:18px}
+.file-glyph {display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:14px;background:var(--mint);color:var(--on-mint)}
+.file-glyph svg {width:24px;height:24px}
+.audio-info,.recording {gap:14px}
+.audio-info div,.track-info {min-width:0;overflow-wrap:anywhere}
+.audio-info strong,.recording strong {display:block;font-size:16px;font-weight:650}
+.audio-info small,.recording small {font-size:14px;font-weight:400;color:var(--muted)}
+.recordings {background:var(--paper);border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.recordings article+article {border-top:1px solid var(--line)}
+.recording {width:100%;padding:18px 24px;justify-content:flex-start;text-align:left}
+.recording:focus-visible {outline-offset:-4px}
+.track-info {flex:1}
+.track-length {font-size:14px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.private-tag {border-left:1px solid var(--line);padding-left:20px;margin-left:8px}
+.original {padding:20px 24px;display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:16px}
+.original span {font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.import-notice {padding:12px 18px;border-radius:14px;background:var(--mint);color:var(--on-mint);margin-bottom:14px;overflow-wrap:anywhere}
+@media(max-width:650px) {
+  .recording {padding:16px 14px;gap:10px}
+  .track-length {display:none}
+  .recording small {font-size:12px}
+  .private-tag {margin:0;padding:0;border:0;gap:4px}
+  .original {grid-template-columns:100%;padding:14px}
+  .import-panel {padding:12px 20px 24px}
+  .audio-card {padding:14px}
+  .import-actions {gap:6px}
+  .import-actions button,.import-actions .solid {padding-inline:10px;gap:5px;font-size:14px}
+  .import-actions button svg {display:none}
+  .audio-info {gap:10px}
+}
+@media(max-width:370px){
+  .import-panel {padding-inline:15px}
+  .import-actions button,.import-actions .solid {font-size:13px}
+  .file-glyph {width:40px;height:40px}
+}

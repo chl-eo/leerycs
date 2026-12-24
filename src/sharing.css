@@ -1,0 +1,89 @@
+.share-item,.feedback-heading,.feedback-card {display:flex;align-items:center;gap:14px}
+.share-item {padding:16px 0;margin-top:10px;border-bottom:1px solid var(--line)}
+.share-item>div {min-width:0;flex:1;overflow-wrap:anywhere}
+.share-item small {display:block;color:var(--muted);margin-top:4px}
+.danger {color:var(--error);border-color:currentColor}
+.select-field {display:grid;gap:8px;margin:20px 0;font-size:14px;font-weight:600}
+.select-field select {background:var(--paper);color:var(--ink);font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;min-height:48px;min-width:0;width:100%;padding:10px 12px}
+.thread-panel {max-width:780px;margin:auto;background:var(--paper);padding:10px 28px 24px;border-radius:22px;border:1px solid var(--line)}
+.feedback .details-form textarea {min-height:90px}
+.feedback-heading {margin:14px 0}
+.feedback-heading h3 {margin:0}
+.feedback-heading .neutral {margin-left:auto;min-height:44px}
+.feedback-card {width:100%;padding:16px 4px;border-bottom:1px solid var(--line);text-align:left}
+.feedback-card:hover {background:var(--canvas)}
+.feedback-card span {flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-weight:400}
+.feedback-card small {background:var(--mint);color:var(--on-mint);padding:4px 10px;border-radius:20px}
+.feedback-card strong {color:var(--action)}
+.conversation {max-height:40svh;overflow:auto;scrollbar-gutter:stable}
+.conversation article {padding:14px 16px;background:var(--canvas);border-radius:14px;margin-bottom:10px}
+.conversation article strong,.conversation time {font-size:13px;display:inline-block;margin:0 10px 6px 0}
+.conversation time {color:var(--muted)}
+.conversation .verse {white-space:pre-wrap;overflow-wrap:anywhere}
+.private-details .detail-links {flex-wrap:wrap;column-gap:16px;row-gap:0}
+.inline-lyrics .source-name {overflow-wrap:anywhere}
+.share-item+P {overflow-wrap:anywhere}
+.feedback,.inline-lyrics {scroll-margin-block:18px}
+.feedback .details-form .import-actions {position:static}
+.queue .import-panel .queue-status {position:sticky;top:0;background:var(--paper);padding:8px 0;font-size:13px;min-height:52px}
+.private-details .original {grid-template-columns:minmax(0,1fr) auto}
+.now-details .original {grid-template-columns:1fr}
+@media(max-width:740px){
+  .private-details .original {grid-template-columns:minmax(0,1fr)}
+  .thread-panel {padding:0 16px 18px}
+  .feedback-card,.feedback-heading {gap:8px}
+  .private-details .detail-links {justify-self:start}
+  .feedback-heading .neutral {padding-inline:10px}
+  .version-actions button svg {display:block;width:14px}
+  .versions-dialog .version-actions {grid-template-columns:auto auto auto}
+}
+
+/* Artist feedback follows the track and immutable version before opening a thread. */
+.artist-feedback:focus {outline:none}
+.feedback-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,328px),1fr));gap:16px}
+.feedback-choice,.feedback-context {display:flex;align-items:center;gap:16px;min-width:0;text-align:left}
+.feedback-choice {
+  background:var(--paper);border:1px solid var(--line);border-radius:20px;
+  padding:16px;justify-content:flex-start;min-height:96px
+}
+.feedback-choice:hover {border-color:var(--action);background:color-mix(in srgb,var(--mint) 32%,var(--paper))}
+.feedback-choice>.artwork {width:68px;height:68px;border-radius:14px;flex:none}
+.feedback-choice>svg {margin-left:auto;color:var(--muted);width:17px}
+.feedback-copy {display:grid;gap:5px;min-width:0;overflow-wrap:anywhere}
+.feedback-copy strong {font-size:17px;font-weight:650;line-height:1.35;letter-spacing:-.02em}
+.feedback-copy small {color:var(--muted);font-size:14px;font-weight:400}
+.feedback-context {margin:0 0 20px}
+.feedback-context .icon {background:var(--paper);border:1px solid var(--line)}
+.feedback-context .feedback-copy h2 {font-size:20px;padding:0;line-height:1.2;letter-spacing:-.025em}
+.feedback-default {flex:none;color:var(--on-mint);background:var(--mint);font-size:12px;padding:4px 10px;border-radius:20px}
+.version-grid .feedback-choice {gap:12px}
+.version-grid .artwork {width:52px;height:52px}
+.thread-panel .feedback-context,.writing-dialog .feedback-context {border-bottom:1px solid var(--line);padding:14px 0 20px;margin-bottom:8px}
+.writing-dialog .feedback-context {margin-top:8px}
+.writing-dialog .version-grid {gap:10px;margin-top:16px}
+.writing-dialog .feedback-choice {background:var(--canvas);min-height:80px}
+.writing-dialog .feedback-choice:hover {background:var(--mint)}
+.artist-feedback .feedback-card:last-child {border-bottom:none}
+.artist-feedback .thread-panel {padding-bottom:18px}
+.feedback-context:has(+ .feedback .conversation)>.icon {display:none}
+@media(max-width:680px) {
+  .feedback-grid {gap:12px}
+  .feedback-choice,.version-grid .feedback-choice,.feedback-context {gap:12px}
+  .feedback-choice {padding:14px;border-radius:16px;min-height:82px}
+  .feedback-choice>.artwork {width:54px;height:54px;border-radius:11px}
+  .version-grid .artwork {width:44px;height:44px}
+  .feedback-copy strong {font-size:16px}
+  .feedback-copy small {font-size:13px}
+  .feedback-context .feedback-copy h2 {font-size:18px}
+  .feedback-context .artwork {width:44px;height:44px}
+  .feedback-context {margin-bottom:14px}
+  .feedback-default {padding:4px 8px}
+  .version-grid .feedback-choice {gap:9px;padding:12px}
+  .thread-panel .feedback-context {padding:16px 0}
+}
+@media(max-width:370px) {
+  .version-grid .feedback-choice {display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;row-gap:5px}
+  .version-grid .feedback-default {grid-column:2;justify-self:start}
+  .version-grid .feedback-choice>svg {grid-column:3;grid-row:1}
+  .version-grid .artwork {grid-row:1/3}
+}

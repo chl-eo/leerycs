@@ -1,0 +1,171 @@
+/* Fern is the fallback. A saved choice overrides the device setting. */
+:root {
+  color-scheme: light;
+  --line: color-mix(in srgb, var(--ink) 13%, transparent);
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+}
+:root[data-theme=dark] { color-scheme: dark }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) { color-scheme: dark }
+}
+:root {
+  --canvas: light-dark(#f4f6f0, #0e201b);
+  --paper: light-dark(#fff, #192f28);
+  --ink: light-dark(#142e24, #f4f8ef);
+  --muted: light-dark(#52685d, #b8cdc1);
+  --action: light-dark(#155c41, #a8ebc1);
+  --on-action: light-dark(#fff, #102d20);
+  --mint: light-dark(#d8edde, #27483c);
+  --on-mint: light-dark(#28654a, #baf2d2);
+  --error: light-dark(#943634, #ffb9b4);
+}
+* { box-sizing: border-box }
+body,h1,h2,p { margin: 0 }
+#root { min-height: 100svh; display: flex; flex-direction: column }
+.wrap { width: min(1176px, 89%); margin-inline: auto }
+button,a { color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent }
+button { border: 0; background: none; padding: 0 }
+a { text-decoration: none }
+a,button,.track,.status,.privacy,.hint,.page-heading,.recovery,.progress,.actions,.controls,.tools,nav,.top,.cover {
+  display: flex; align-items: center;
+}
+a,button { gap: 8px; font-size: 14px; font-weight: 600; min-height: 44px; justify-content: center }
+svg { width: 20px; height: 20px; flex: none; stroke-width: 1.8 }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 4px; border-radius: 6px }
+h1:focus { outline: none }
+.skip { position: fixed; top: 8px; left: 8px; transform: translateY(-150%); background: var(--paper); z-index: 5; padding: 0 18px }
+.skip:not(:focus) {clip-path:inset(50%)}
+.skip:focus { transform: none }
+button:disabled { cursor: default; color: var(--muted); opacity: .64 }
+.icon { width: 44px; height: 44px; flex: none; border-radius: 50% }
+.icon:hover:not(:disabled), .choice:hover { background-color: var(--mint) }
+header,footer { background: var(--paper) }
+header { border-bottom: 1px solid var(--line) }
+.top { min-height: 82px; justify-content: space-between; gap: 24px }
+.brand { letter-spacing: -1.25px; font-size: 24px; font-weight: 750; gap: 7px }
+.brand svg { width: 34px; height: 34px; stroke: var(--action); fill: none; stroke-width: 3.5; stroke-linecap: round }
+nav { gap: clamp(18px,2.4vw,36px); align-self: stretch }
+nav a { height: 100%; position: relative; font-weight: 500; color: var(--muted) }
+nav a svg, .up-next svg { width: 18px }
+nav a[aria-current],nav a:hover,.up-next:hover,.empty a { color: var(--action) }
+nav a[aria-current] { font-weight: 650 }
+nav a[aria-current]::after { position: absolute; content: ""; height: 3px; background: currentColor; inset: auto 0 -1px; border-radius: 3px }
+.tools { gap: 2px }
+.add,.actions button,.recovery button { border-radius: 28px; padding: 0 20px }
+.add { margin-inline: 10px 14px; background: var(--action); color: var(--on-action) }
+.add:hover,.recovery button:hover { filter: brightness(1.11) }
+.avatar { background: var(--mint); color: var(--on-mint) }
+main { flex: 1; padding-block: clamp(28px,5.4vh,64px) 40px }
+.page-heading { justify-content: space-between; gap: 12px; margin-bottom: 24px; flex-wrap: wrap }
+h1 { font-size: clamp(28px,2.7vw,38px); letter-spacing: -.045em; line-height: 1.18; font-weight: 650 }
+.status { border-radius: 28px; padding: 7px 13px; font-size: 13px; font-weight: 600; color: var(--on-mint); background: var(--mint); gap: 6px }
+.status svg { width: 16px; height: 16px; stroke-width: 2.5 }
+.status.offline { color: var(--error); background: var(--paper) }
+.hero,.poster {
+  color: #fffdf1;
+  background: linear-gradient(90deg, #0a342ff5 0%,#103d36dc 28%,#113e354d 52%,transparent 70%),
+    url(/stillwater.svg) center / cover no-repeat, #134c40;
+}
+.hero,.empty { border-radius: 24px; min-height: clamp(366px,49vh,500px); display: flex; flex-direction: column; justify-content: center }
+.hero { padding: 48px clamp(36px,5vw,76px); overflow: hidden }
+.hero-content { max-width: 520px }
+.sound { width: 38px; height: 38px; color: #c5eecb; margin-bottom: 14px }
+.hero h2,.empty h2,.poster { font: 400 clamp(40px,4.4vw,62px)/1.07 Georgia, serif; letter-spacing: -.047em; text-wrap: balance }
+.hero p { max-width: 365px; margin: 17px 0 30px; color: #e4f0e8; line-height: 1.6; font-size: 17px }
+.actions { gap: 12px }
+.actions button { min-height: 46px; padding-inline: 21px; border: 1px solid #f5ffea91; background: #0e332e4f }
+.actions button:first-child { background: #f4faef; color: #123c30 }
+.actions button:hover { background: #d8f4dc; color: #123c30 }
+.actions button:focus-visible { outline-color: #fff }
+.actions svg { width: 18px }
+.privacy,.hint { margin-top: 18px; color: var(--muted); font-size: 13px; gap: 8px }
+.privacy svg,.hint svg { width: 17px }
+.empty { align-items: center; text-align: center; padding: 28px; background: var(--paper); border: 1px solid var(--line) }
+.empty > svg { color: var(--action); width: 42px; height: 42px; margin-bottom: 20px }
+.empty h2 { font-size: clamp(30px,3.5vw,44px) }
+.empty p { color: var(--muted); margin: 14px 0 }
+.recovery { border: 1px solid var(--error); border-radius: 16px; padding: 16px 20px; gap: 14px; margin-bottom: 20px; justify-content: space-between; flex-wrap: wrap; background: var(--paper) }
+.recovery p { font-size: 14px; color: var(--muted); margin-top: 4px }
+.recovery button { color: var(--on-action); background: var(--action) }
+footer { border-top: 1px solid var(--line); position: sticky; bottom: 0; padding-bottom: env(safe-area-inset-bottom) }
+.player { display: grid; grid-template-columns: 1fr minmax(300px,42%) 1fr; align-items: center; min-height: 106px; gap: 18px; padding: 14px 0 }
+.track { gap: 14px; font-size: 14px }
+.cover { width: 54px; height: 54px; background: var(--canvas); color: var(--muted); border: 1px solid var(--line); border-radius: 11px; justify-content: center }
+.track div span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px }
+.controls { justify-content: center; gap: 10px }
+.controls button svg { fill: currentColor; width: 18px }
+.controls .play { background: var(--mint); color: var(--on-mint); opacity: 1 }
+.up-next { justify-self: end; color: var(--muted) }
+dialog { width: min(440px,92%); padding: 0; border: 0; border-radius: 20px; color: var(--ink); background: var(--paper) }
+dialog::backdrop { background: #071d19a6 }
+.split { width: min(740px,92%) }
+.split .panel { display: grid; grid-template-columns: 1fr 1fr }
+.poster { display: flex; align-items: flex-end; padding: 36px; min-height: 360px; font-size: 42px; background-position: 75% center }
+.panel-content { padding: 40px 32px; position: relative; align-self: center }
+.panel h2 { line-height: 1.25; letter-spacing: -.035em; font-size: 26px; padding-right: 26px }
+.panel p { color: var(--muted); margin-top: 15px }
+.close { position: absolute; top: 18px; right: 16px }
+.choice { width: 100%; padding: 12px; margin-top: 14px; border-radius: 10px; border: 1px solid var(--line); justify-content: flex-start }
+.choice svg:last-child { margin-left: auto }
+@media(max-width:1120px) {
+  .wrap { width: 93% }
+  .brand { font-size: 21px }
+  .top { gap: 12px }
+  nav { gap: 20px }
+  nav svg { display: none }
+  .hero { background-position: 62% center }
+}
+@media(max-width:910px) {
+  .top { flex-wrap: wrap; row-gap: 0; min-height: auto; padding-top: 10px }
+  nav { order: 3; width: 100%; justify-content: space-between; gap: 12px }
+  nav a { height: 54px }
+  .hero { background-position: 70% center; background-image: linear-gradient(90deg,#0a342ff5,#103d36bf 44%,transparent 74%),url(/stillwater.svg) }
+  .hero h2 { max-width: 300px }
+  .hero p { max-width: 300px }
+  .player { grid-template-columns: 1fr 1fr }
+  .up-next { display: none }
+}
+@media(max-width:680px) {
+  .wrap { width: calc(100% - 36px) }
+  .tools { gap: 0 }
+  .tools button { width: 42px; height: 44px; padding: 0 }
+  .add { margin-inline: 4px 8px; width: 44px }
+  .add span { display: none }
+  .page-heading { margin-bottom: 18px }
+  h1 { font-size: 27px }
+  main { padding: 26px 0 }
+  .status { font-size: 12px; padding: 6px 9px; gap: 4px }
+  .hero { min-height: clamp(384px,54svh,510px); justify-content: flex-end; padding: 30px 24px;
+    background-image: linear-gradient(0deg,#092e29 1%,#0a342eee 31%,#0a342ea6 52%,transparent 76%),url(/stillwater.svg);
+    background-size: cover, auto 78%; background-position: center, 82% top }
+  .hero h2 { font-size: clamp(34px,8vw,40px); max-width: none }
+  .hero p { font-size: 15px; margin: 12px 0 22px }
+  .sound { display: none }
+  .actions { gap: 9px }
+  .actions button { flex: 1; padding: 0 8px; font-size: 13px; gap: 6px }
+  .privacy { margin-top: 13px }
+  .player { min-height: 80px; display: flex; justify-content: space-between; gap: 6px }
+  .controls { gap: 0 }
+  .track { font-size: 13px; gap: 9px }
+  .track div span { font-size: 12px }
+  .cover { width: 44px; height: 44px }
+  .split .panel { display: block }
+  .poster { min-height: 142px; padding: 25px; font-size: 30px }
+  .panel-content { padding: 32px 24px }
+}
+@media(max-width:385px) {
+  .wrap { width: calc(100% - 28px) }
+  .brand { font-size: 19px; gap: 4px }
+  .brand svg { width: 27px }
+  .tools button { width: 38px }
+  .top { gap: 0 }
+  .add { margin-inline: 1px 4px }
+  nav a { font-size: 13px }
+  .status { font-size: 11px }
+  h1 { font-size: 24px }
+  .hero { padding: 24px 16px }
+  .actions button { padding: 0 4px; font-size: 12px }
+  .cover { display: none }
+}

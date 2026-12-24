@@ -1,0 +1,69 @@
+.writing-dialog {width:min(610px,94%);max-height:93svh}
+.writing-dialog h2:focus {outline:none}
+.writing-dialog .details-form textarea.writing-body {height:clamp(160px,30svh,350px);line-height:1.7}
+.writing-dialog .details-form label {margin-top:16px}
+.writing-dialog .source-name,.writing-dialog .reference,.detail-links,.notebook-tools,.note-rows article,
+.note-summary,.search-box,.result-row {display:flex;align-items:center;gap:10px}
+.writing-dialog .source-name,.writing-dialog .details-form small,.review-latest,.reference {overflow-wrap:anywhere}
+.reference {justify-content:flex-start;color:var(--action);width:fit-content;max-width:100%}
+.reference:hover,.back-to-note:hover {text-decoration:underline}
+.verse {line-height:1.72;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-latest {background:var(--canvas);padding:18px;border-radius:16px}
+.review-latest {margin-top:16px}
+.review-latest button {margin-top:12px}
+.review-latest .verse {color:var(--ink)}
+.review-latest h3,.result-heading {font-size:14px;margin:0 0 10px;color:var(--muted)}
+.detail-links {justify-self:end;gap:20px}
+.now-details .detail-links {justify-self:start}
+.notebook-tools {justify-content:space-between;margin-bottom:18px;color:var(--muted);font-size:14px}
+.notebook-tools .solid {padding-inline:20px}
+.note-toast {
+  position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+  z-index:4;pointer-events:none;box-shadow:0 5px 24px #081d1824;border:1px solid var(--line);font-weight:600
+}
+.note-rows article {padding:0 16px;gap:4px}
+.note-rows article:hover {background:var(--canvas)}
+.note-summary {text-align:left;flex:1;min-width:0;gap:16px;padding:18px 8px;justify-content:flex-start}
+.note-summary:focus-visible,.note-rows .icon:focus-visible {outline-offset:-3px}
+.note-symbol {width:52px;height:52px;display:grid;place-items:center;background:var(--mint);color:var(--on-mint);border-radius:12px;flex:none}
+.note-text {min-width:0}
+.note-text strong,.note-text small {display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.note-text strong {font-weight:650;font-size:16px}
+.note-text small {font-size:14px;color:var(--muted);font-weight:400;margin-top:2px}
+.recording-row .private-tag {margin:0 12px 0 0;border:0;padding:0}
+.icon.favorite {color:var(--muted)}
+.icon.favorite[aria-pressed=true] {color:var(--action)}
+.favorite[aria-pressed=true] svg {fill:currentColor}
+.favorites h2 {font-size:20px;letter-spacing:-.03em;margin:28px 0 12px}
+.search-box {margin:22px 0 14px;padding:0 5px 0 15px;border-radius:14px;background:var(--canvas);border:1px solid var(--line)}
+.search-box:focus-within {border-color:var(--action);box-shadow:0 0 0 3px var(--mint)}
+.search-box input {font:inherit;flex:1;min-width:0;height:50px;color:inherit;border:0;outline:none;background:none}
+.result-heading {margin:20px 0 6px}
+.result-row {width:100%;justify-content:flex-start;text-align:left;padding:10px 4px;gap:14px;overflow-wrap:anywhere;font-size:16px}
+.result-row+.result-row {border-top:1px solid var(--line)}
+.result-row img,.result-row .note-symbol {width:42px;height:42px;border-radius:10px;flex:none;object-fit:cover;background:transparent;color:var(--action)}
+.result-row>svg {margin-left:auto;color:var(--muted)}
+.result-row:hover {color:var(--action);background:var(--canvas)}
+@media(max-width:650px) {
+  .detail-links {justify-self:start}
+  .note-rows article {padding:0 6px;gap:0}
+  .note-summary {gap:10px}
+  .note-summary .note-symbol {width:44px;height:44px}
+  .recording-row .private-tag {font-size:12px;margin-right:6px}
+  .writing-dialog .import-actions {gap:8px}
+  .writing-dialog .import-actions button {min-height:46px}
+  .writing-dialog .import-actions .solid {margin-left:auto}
+}
+@media(max-width:500px) {
+    .writing-dialog .import-actions {flex-wrap:wrap}
+  .writing-dialog .import-actions button {max-width:100%;line-height:1.25}
+  .writing-dialog .comparison .import-actions button {flex:1}
+  .writing-dialog .details-form .import-actions button {flex:1}
+  .recording-row .track-info strong,.recording-row .track-info small {display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  .recording-row .recording {flex-basis:0}
+}
+@media(max-width:370px) {
+  .recording-row .track-info strong {font-size:14px}
+  .recording-row .recording {gap:6px;padding-right:0}
+  .recording-row .recording .artwork {width:38px;height:38px}
+}

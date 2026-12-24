@@ -1,0 +1,59 @@
+.details-form {display:grid;grid-template-columns:minmax(0,1fr)}
+.details-form label {margin:20px 0 7px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline}
+.details-form label span,.details-form small,.private-label {color:var(--muted);font-size:13px;font-weight:400}
+.details-form input,.details-form textarea {
+  width:100%;background:var(--paper);color:var(--ink);font:inherit;min-height:48px;
+  border:1px solid color-mix(in srgb,var(--ink) 27%,transparent);border-radius:12px;padding:12px 14px;
+}
+.details-form textarea {resize:vertical;min-height:110px;line-height:1.5}
+.details-form :is(input,textarea)::placeholder {color:var(--muted);opacity:1}
+.details-form :is(input,textarea):focus {outline:3px solid var(--mint);outline-offset:0;border-color:var(--action)}
+.details-form small,.private-label,.details-retry,.details-heading {display:flex;align-items:center;gap:6px}
+.details-form small {margin-top:7px}
+.details-form small svg,.private-label svg {width:15px;height:15px}
+.artwork {width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none;background:var(--mint)}
+.photo-row,.photo-actions {display:flex;align-items:center;gap:16px}
+.photo-row .artwork {width:88px;height:88px;border-radius:14px}
+.photo-actions {gap:6px}
+.photo-actions .neutral {min-height:44px;padding:0 14px;color:var(--action)}
+.photo-actions svg {width:18px;height:18px}
+.photo-actions .remove-photo {color:var(--error)}
+.photo-actions .remove-photo:hover {background:color-mix(in srgb,var(--error) 9%,transparent)}
+.photo-row small {margin-top:5px;line-height:1.4}
+.panel .source-name {font-size:14px;margin-top:6px;overflow-wrap:anywhere}
+.private-details {padding:18px 24px 24px}
+.details-heading,.details-retry {justify-content:space-between}
+.details-heading h3 {margin:0;font-size:18px;letter-spacing:-.025em}
+.details-heading .neutral {min-height:44px}
+.details-heading svg {width:17px;height:17px}
+.private-details .original {padding:14px 0 18px;border-bottom:1px solid var(--line)}
+.private-label {margin:18px 0 8px;font-weight:600}
+.description {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+.details-retry {color:var(--error);margin-top:14px}
+.details-form .import-actions {
+  position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding-block:14px;
+  margin-top:18px;scroll-margin-bottom:24px;z-index:1
+}
+.import-dialog:has(.details-form) {scroll-padding-bottom:92px}
+.import-panel:has(.details-form) {padding-bottom:10px}
+@media(min-width:651px) and (max-height:800px) {
+  .import-dialog .import-panel:has(.details-form) {padding-block:12px 22px}
+  .import-panel:has(.details-form) .import-top {margin-bottom:10px}
+  .details-form label {margin-top:15px}
+  .details-form textarea {height:112px}
+  .details-form .import-actions {margin-top:18px}
+}
+@media(max-width:650px) {
+  .private-details {padding:14px 16px 20px}
+  .details-heading .neutral {font-size:13px;padding-inline:12px}
+  .details-heading h3 {font-size:16px}
+  .details-form textarea {height:126px}
+  .artwork {width:44px;height:44px}
+  .photo-row {gap:12px}
+  .photo-row .artwork {width:76px;height:76px}
+  .photo-actions .neutral {padding-inline:10px;gap:6px}
+}
+@media(max-width:360px) {
+  .photo-row .artwork {width:64px;height:64px}
+  .photo-actions .neutral svg {display:none}
+}

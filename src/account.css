@@ -1,0 +1,81 @@
+.entrance {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: clamp(24px,6vh,80px) 5%;
+  background: radial-gradient(ellipse at 25% 10%,color-mix(in srgb,var(--mint) 72%,transparent),transparent 63%);
+}
+.entry-card {
+  background: var(--paper);
+  display: grid;
+  grid-template-columns: 48% 52%;
+  width: min(100%,1016px);
+  min-height: clamp(564px,70svh,660px);
+  border-radius: 32px;
+  box-shadow: 0 24px 88px -30px #071c1930, 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+.scenery {
+  background: linear-gradient(180deg,#092f2be0,transparent 29%,transparent 50%,#082b24ad 72%,#082b24ed 100%),
+    url(/stillwater.svg) 83% center / cover, #154339;
+  padding: clamp(32px,4vw,52px);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  color:#fffdf1;
+}
+.scenery .brand {display:flex;align-items:center;gap:8px}
+.scenery .brand svg {stroke:#d9ffd8}
+.slogan {font:400 clamp(48px,5vw,76px)/1.01 Georgia,serif;letter-spacing:-.055em}
+.form-side {position:relative;display:grid;align-items:center;padding:82px clamp(32px,5vw,80px) 64px;min-width:0}
+.form-side>.icon {position:absolute;right:24px;top:22px;color:var(--muted);border:1px solid var(--line)}
+.entry-body {min-width:0}
+.entry-body h1 {font-weight:700;font-size:clamp(30px,3vw,40px)}
+.entry-body p {margin-top:10px;color:var(--muted);line-height:1.55}
+.entry-body form {margin-top:32px}
+.entry-body label {font-size:14px;font-weight:600;display:block;margin:18px 0 7px}
+.entry-body input,.saved select {
+  width:100%;font:inherit;min-height:52px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);
+  border-radius:12px;background:var(--paper);color:var(--ink);padding:0 14px;
+}
+.entry-body input:focus {border-color:var(--action);outline:3px solid var(--mint);outline-offset:0}
+.secret {position:relative}
+.secret input {padding-right:52px}
+.secret .icon {position:absolute;right:5px;top:4px;color:var(--muted)}
+.solid {display:flex;gap:10px;align-items:center;background:var(--action);color:var(--on-action);
+  border-radius:26px;padding:0 24px;min-height:48px;font-size:15px;font-weight:600}
+.solid:hover {filter:brightness(1.09)}
+.solid:disabled {color:var(--on-action)}
+.entry-body .solid {width:100%;margin-top:24px;min-height:52px}
+.text-action {color:var(--action);margin-bottom:12px}
+.text-action:hover {text-decoration:underline}
+.centered {margin:10px auto 0}
+.local-label,.owner-help strong {display:flex;gap:7px;align-items:center;font-size:14px}
+.local-label {color:var(--muted);margin-top:24px}
+.local-label svg {width:16px}
+.owner-help {margin-top:20px;padding:18px;border-radius:14px;background:var(--canvas);font-size:.91rem}
+.entry-body code {display:block;overflow-wrap:anywhere;font-size:14px;margin-top:14px}
+.entry-body p[role=alert],.panel p[role=alert] {color:var(--error);font-size:15px}
+.decisions {display:flex;gap:16px;justify-content:space-between;margin-top:26px;flex-wrap:wrap}
+.identity {overflow-wrap:anywhere}
+.saved {padding:30px;gap:14px;align-items:center}
+.saved select,.saved audio {width:min(100%,360px)}
+.saved p {margin:0;text-align:center}
+@media(max-width:760px) {
+  .entrance {padding:20px 4%}
+  .entry-card {grid-template-columns:100%;width:min(100%,480px);border-radius:24px;min-height:0}
+  .scenery {padding:24px;min-height:clamp(132px,23svh,200px);background-position:78% 43%;
+    background-image:linear-gradient(100deg,#0a322edb,transparent 70%),url(/stillwater.svg)}
+  .slogan {font-size:32px}
+  .form-side {padding:30px 24px 24px}
+  .form-side>.icon {right:16px;top:22px}
+  .entry-body form {margin-top:24px}
+  .entry-body h1 {padding-right:40px;font-size:27px}
+  .entry-body .text-action:first-child {margin-top:-10px}
+  .local-label {margin-top:14px}
+}
+@media(max-height:550px) and (max-width:760px) {
+  .scenery {min-height:72px;padding-block:14px}
+  .slogan {display:none}
+  .entrance {align-content:start}
+}
